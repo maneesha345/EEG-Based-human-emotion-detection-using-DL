@@ -1,0 +1,152 @@
+{% extends 'users/userbase.html'%}
+{% block contents %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Training Results</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Table styling */
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f8f8;
+        }
+
+        tr:hover {
+            background-color: #e2e2e2;
+        }
+
+        /* Header styling */
+        h2 {
+            text-align: center;
+            color: #4CAF50;
+            margin-top: 40px;
+            font-size: 24px;
+        }
+
+        h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Flex container for images */
+        .plot-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px; /* Reduced gap */
+            margin: 30px auto;
+            width: 90%;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Image container */
+        .plot {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Image styling */
+        .plot img {
+            width: 95%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .plot img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .plot-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .plot img {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Epoches</th>
+                <th>ACCURACY</th>
+                <th>VALIDATION ACCURACY</th>
+                <th>Loss</th>
+                <th>Loss Validation</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for acc, val_acc, l, val_l in results %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ acc }}</td>
+                <td>{{ val_acc }}</td>
+                <td>{{ l }}</td>
+                <td>{{ val_l }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Plots</h2>
+
+    <div class="plot-container">
+        <div class="plot">
+            <h3>Accuracy Plot</h3>
+            <img src="{{ accuracy_plot }}" alt="Accuracy Plot">
+        </div>
+        <div class="plot">
+            <h3>Loss Plot</h3>
+            <img src="{{ loss_plot }}" alt="Loss Plot">
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}
